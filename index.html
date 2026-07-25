@@ -2,8 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>RMS Resort · Rameswaram — Stay by the Sea, near Kalam Memorial</title>
+
+<!-- PWA -->
+<meta name="theme-color" content="#123a52">
+<meta name="description" content="Boutique seaside stay near the Dr. A.P.J. Abdul Kalam Memorial, Rameswaram.">
+<link rel="manifest" href="manifest.json">
+<!-- iOS home-screen / full-screen -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RMS Resort">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <style>
   :root{
     --navy:#123a52; --teal:#1a7f96; --sand:#f6efe3; --gold:#c8963e; --ink:#22303a;
@@ -124,6 +138,17 @@
   footer .fx{color:var(--gold);font-family:Georgia,serif;font-size:1.1rem;margin-bottom:8px}
   .proto-band{position:fixed;bottom:0;left:0;right:0;background:#8b2e2e;color:#fff;text-align:center;
     font-size:.75rem;padding:5px;z-index:60;letter-spacing:.5px}
+
+  /* --- PWA / iOS full-screen safe-area + small-screen polish --- */
+  nav{padding-top:calc(14px + env(safe-area-inset-top));
+      padding-left:calc(5vw + env(safe-area-inset-left));
+      padding-right:calc(5vw + env(safe-area-inset-right))}
+  .proto-band{padding-bottom:calc(5px + env(safe-area-inset-bottom))}
+  @media(max-width:520px){
+    nav .logo{font-size:1.02rem}
+    header{min-height:88vh}
+    .hero-inner h1{font-size:clamp(1.9rem,8vw,3rem)}
+  }
 </style>
 </head>
 <body>
@@ -315,6 +340,14 @@
     document.getElementById('bkMsg').style.display = 'block';
     this.querySelector('button').textContent = 'Enquiry Sent (demo)';
   });
+
+  // PWA service worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('service-worker.js')
+        .catch(function(e){ console.warn('SW registration failed', e); });
+    });
+  }
 </script>
 </body>
 </html>
